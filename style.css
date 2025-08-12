@@ -1,0 +1,129 @@
+/* Glassy, Futuristic Calculator UI with Neon Accent Effects */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #262626 0%, #4e54c8 70%, #8f94fb 100%);
+    font-family: 'Orbitron', 'Roboto', Arial, sans-serif;
+}
+
+.container {
+    background: rgba(25, 26, 39, 0.92);
+    border-radius: 22px;
+    box-shadow: 0 8px 36px 0 rgba(38,102,230,0.22), 0 2px 8px rgba(0,0,0,0.06);
+    border: 2px solid rgba(102,205,255,0.18);
+    width: 345px;
+    margin-top: 42px;
+    padding: 30px 14px 28px 14px;
+    backdrop-filter: blur(8px);
+    position: relative;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    z-index: 0;
+    border-radius: 24px;
+    background: linear-gradient(120deg, rgba(39,164,220, .18) 0%, rgba(102,205,255, .13) 100%);
+    pointer-events: none;
+}
+
+input {
+    width: 93%;
+    min-width: 0;
+    height: 48px;
+    background: linear-gradient(90deg, #181c2b 65%, #406dff 100%);
+    border: none;
+    outline: none;
+    color: #f5fbff;
+    font-size: 2.2rem;
+    font-family: inherit;
+    font-weight: 700;
+    border-radius: 13px;
+    margin: 0 auto 14px auto;
+    padding: 9px 18px 9px 8px;
+    box-shadow: 0 3px 16px 0 rgba(66,170,255,0.18);
+    letter-spacing: 2px;
+    text-align: right;
+    position: relative;
+    display: block;
+    border-bottom: 3px solid #67ffcf;
+    transition: box-shadow 0.12s, border-bottom 0.17s;
+}
+
+#keys {
+    display: grid;
+    grid-template-columns: repeat(4, 63px);
+    grid-gap: 14px 8px;
+    justify-content: center;
+    padding: 12px 0 0 0;
+    background: rgba(70,104,159,0.045);
+    border-radius: 14px;
+    box-shadow: 0 2px 8px 0 rgba(52,108,170,0.12);
+}
+
+button {
+    background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    height: 54px;
+    width: 68px;
+    font-family: inherit;
+    font-size: 1.45rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: box-shadow 0.15s, transform 0.09s, background 0.18s;
+    box-shadow: 0 4px 16px 0 rgba(39,164,220,0.22), 0 1.5px 9px rgba(0,0,0,0.13);
+    position: relative;
+    z-index: 1;
+    outline: none;
+    overflow: hidden;
+}
+
+button:active {
+    transform: scale(0.96);
+    box-shadow: 0 2px 7px 0 #4e54c8 inset;
+}
+
+button.opr {
+    background: linear-gradient(135deg, #fe8c00 0%, #f83600 100%);
+    color: #fff;
+    box-shadow: 0 4px 16px 0 rgba(255,165,64,0.33), 0 2px 7px #fe8c00;
+}
+
+button.opr:active {
+    box-shadow: 0 2px 7px #fe8c00 inset;
+}
+
+button.special {
+    background: linear-gradient(120deg, #32d9ff 0%, #67ffcf 100%);
+    color: #252f41;
+    box-shadow: 0 3px 13px 0 rgba(36,244,221,0.22);
+}
+
+button.special:active {
+    box-shadow: 0 2px 6px #67ffcf inset;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #0f2027, #2c5364 90%);
+    color: #67ffcf;
+    transition: background 0.13s, color 0.12s;
+}
+
+/* Add subtle glowing border to focused input */
+input:focus {
+    box-shadow: 0 2px 12px 0 #67ffcf;
+}
+
+/* Neon glow on container hover */
+.container:hover {
+    box-shadow: 0 0 32px 7px #32d9ff44;
+    transition: box-shadow 0.19s;
+}
+
+/* For Orbitron font, use Google Fonts CDN in HTML for best effect. */
